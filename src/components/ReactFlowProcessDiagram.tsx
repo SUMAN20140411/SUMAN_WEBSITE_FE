@@ -26,11 +26,11 @@ interface EdgeFontSizes {
 }
 
 const EDGE_FONT_BY_TIER: Record<ScaleTier, EdgeFontSizes> = {
-  base: { ng: 14, ok: 13, feedback: 13 },
-  md: { ng: 15, ok: 14, feedback: 14 },
-  lg: { ng: 16, ok: 15, feedback: 15 },
-  xl: { ng: 17, ok: 16, feedback: 16 },
-  "2xl": { ng: 18, ok: 17, feedback: 17 },
+  base: { ng: 16, ok: 15, feedback: 15 },
+  md: { ng: 17, ok: 16, feedback: 16 },
+  lg: { ng: 18, ok: 17, feedback: 17 },
+  xl: { ng: 19, ok: 18, feedback: 18 },
+  "2xl": { ng: 20, ok: 19, feedback: 19 },
 };
 
 function getScaleTier(): ScaleTier {
@@ -59,35 +59,36 @@ const ROW1_Y = 0;
 const ROW2_Y = 190;
 const ROW3_Y = 380;
 const ROW4_Y = 635;
+const ROW5_Y = 835;
 
 // Top row X positions
 const X_CUSTOMER = 0;
-const X_CONCEPT = 190;
-const X_DR = 380;
-const X_DEV = 580;
-const X_REVIEW = 790;
-const X_PO = 1010;
+const X_CONCEPT = 185;
+const X_DR = 385;
+const X_DEV = 605;
+const X_REVIEW = 830;
+const X_PO = 1055;
 
 // Middle row X positions
-const X_SUPPLIER = 780;
-const X_INSPECTION = 1010;
+const X_SUPPLIER = 820;
+const X_INSPECTION = 1055;
 
 // Bottom row X positions (right to left)
-const X_MANUFACTURING = 1010;
-const X_FQC = 790;
-const X_PACKAGING = 580;
-const X_DELIVERY = 390;
-const X_FEEDBACK = 180;
+const X_MANUFACTURING = 1055;
+const X_FQC = 830;
+const X_PACKAGING = 610;
+const X_DELIVERY = 405;
+const X_FEEDBACK = 190;
 const X_REORDER = 0;
 
-// Testing & Verification Center row X positions (left to right)
-const X_SAMPLE_ARRIVAL = -60;
-const X_JIG_ASSEMBLY = 130;
-const X_TEST_PREP = 320;
-const X_TEST_EXECUTION = 510;
-const X_STATUS_CHECK = 700;
-const X_REPORT_COMPLETE = 900;
-const X_CUSTOMER_PROPOSAL = 1090;
+// Testing & Verification Center row X positions
+const X_SAMPLE_ARRIVAL = -55;
+const X_JIG_ASSEMBLY = 315;
+const X_TEST_PREP = 685;
+const X_TEST_EXECUTION = 1055;
+const X_STATUS_CHECK = 1055;
+const X_REPORT_COMPLETE = 500;
+const X_CUSTOMER_PROPOSAL = -55;
 
 // ─── Edge shared styles ──────────────────────────────────────────────────────
 const normalEdgeStyle = { stroke: "#9CA3AF", strokeWidth: 2 };
@@ -187,7 +188,7 @@ const labels = {
     reorder: "Re-Order\n개선/반영",
     sampleArrival: "고객 샘플 도착",
     sampleArrivalSub: "요청 접수",
-    jigAssembly: "지그 조립 /\n셀·팩 구성",
+    jigAssembly: "샘플(조립품·단품)\n구성",
     jigAssemblySub: "시험 준비",
     testPrep: "평가/시험 준비",
     testPrepSub: "시험 계획 수립",
@@ -197,7 +198,7 @@ const labels = {
     statusCheckSub: "결과 검토",
     reportComplete: "평가 완료\n(리포트)",
     reportCompleteSub: "결과 보고",
-    customerProposal: "고객 피드백 /\n개선 제안",
+    customerProposal: "고객피드백\n(추가평가방향도출) ",
     customerProposalSub: "개선 방향 도출",
   },
 } as const;
@@ -220,11 +221,11 @@ function buildNodes(lang: Language): Node[] {
     {
       id: "section-testing-frame",
       type: "sectionFrame",
-      position: { x: 515, y: 655 },
+      position: { x: 505, y: 740 },
       data: {
         title: l.testingSectionTitle,
-        width: 1360,
-        height: 245,
+        width: 1420,
+        height: 410,
       },
       selectable: false,
       draggable: false,
@@ -347,22 +348,24 @@ function buildNodes(lang: Language): Node[] {
       position: { x: X_TEST_EXECUTION, y: ROW4_Y },
       data: { label: l.testExecution, subLabel: l.testExecutionSub },
     },
+
+    // ── Row 5: Testing & Verification Center Process (Rigth → left) ─
     {
       id: "statusCheck",
       type: "decision",
-      position: { x: X_STATUS_CHECK, y: ROW4_Y },
+      position: { x: X_STATUS_CHECK, y: ROW5_Y },
       data: { label: l.statusCheck, subLabel: l.statusCheckSub },
     },
     {
       id: "reportComplete",
       type: "process",
-      position: { x: X_REPORT_COMPLETE, y: ROW4_Y },
+      position: { x: X_REPORT_COMPLETE, y: ROW5_Y },
       data: { label: l.reportComplete, subLabel: l.reportCompleteSub },
     },
     {
       id: "customerProposal",
       type: "process",
-      position: { x: X_CUSTOMER_PROPOSAL, y: ROW4_Y },
+      position: { x: X_CUSTOMER_PROPOSAL, y: ROW5_Y },
       data: { label: l.customerProposal, subLabel: l.customerProposalSub },
     },
   ];
@@ -577,35 +580,6 @@ function buildEdges(
       animated: true,
     },
 
-    // ── Cross-process: Manufacturing → Testing Center Prep ────────
-    {
-      id: "e-manufacturing-testPrep",
-      source: "manufacturing",
-      target: "testPrep",
-      type: "smoothstep",
-      pathOptions: {
-        borderRadius: 14,
-      },
-      sourceHandle: "source-bottom",
-      targetHandle: "target-top",
-      style: feedbackEdgeStyle,
-      markerEnd: feedbackMarker,
-      label: l.testingFeedback,
-      labelStyle: {
-        fill: "#1E3A8A",
-        fontWeight: 700,
-        fontSize: edgeFonts.feedback,
-      },
-      labelBgStyle: {
-        fill: "#EFF6FF",
-        stroke: "#BFDBFE",
-        strokeWidth: 1,
-      },
-      labelBgPadding: [10, 5],
-      labelBgBorderRadius: 999,
-      animated: true,
-    },
-
     // ── Row 4: Testing & Verification Center (left → right) ──────
     {
       id: "e-sampleArrival-jigAssembly",
@@ -641,8 +615,9 @@ function buildEdges(
       id: "e-testExecution-statusCheck",
       source: "testExecution",
       target: "statusCheck",
-      sourceHandle: "source-right",
-      targetHandle: "target-left",
+      type: "smoothstep",
+      sourceHandle: "source-bottom",
+      targetHandle: "target-top",
       style: normalEdgeStyle,
       animated: true,
     },
@@ -650,8 +625,8 @@ function buildEdges(
       id: "ok-statusCheck-reportComplete",
       source: "statusCheck",
       target: "reportComplete",
-      sourceHandle: "source-right",
-      targetHandle: "target-left",
+      sourceHandle: "source-left",
+      targetHandle: "target-right",
       style: okDashedEdgeStyle,
       markerEnd: okMarker,
       label: "OK",
@@ -663,24 +638,24 @@ function buildEdges(
       id: "e-reportComplete-customerProposal",
       source: "reportComplete",
       target: "customerProposal",
-      sourceHandle: "source-right",
-      targetHandle: "target-left",
+      sourceHandle: "source-left",
+      targetHandle: "target-right",
       style: normalEdgeStyle,
       markerEnd: normalMarker,
       animated: true,
     },
 
-    // ── NG: Status Check → Testing Execution (arc below row 4) ────
+    // ── NG: Status Check → Testing Execution (loop right of row 4-5)
     {
       id: "ng-statusCheck-testExecution",
       source: "statusCheck",
       target: "testExecution",
       type: "smoothstep",
       pathOptions: {
-        offset: 35,
+        offset: 38,
       },
-      sourceHandle: "source-bottom",
-      targetHandle: "target-bottom",
+      sourceHandle: "source-right",
+      targetHandle: "target-right",
       style: ngDashedEdgeStyle,
       markerEnd: ngMarker,
       label: "NG",
