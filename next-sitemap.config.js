@@ -6,5 +6,7 @@ module.exports = {
   exclude: [
     "/admin", // 관리자페이지 사이트맵 차단
     "/admin/*",
+    "/test-center/admin",
+    "/test-center/admin/*",
   ],
 };
