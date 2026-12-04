@@ -567,6 +567,14 @@ const en = {
 
 export const testCenterCopy = { ko, en };
 
+export type TestRequestStatusKey =
+  | "received"
+  | "sample_received"
+  | "in_progress"
+  | "on_hold"
+  | "completed"
+  | "cancelled";
+
 export type TestRequestStatusCopy = {
   pageTitle: string;
   heroTitle: string;
@@ -582,13 +590,19 @@ export type TestRequestStatusCopy = {
   retry: string;
   statusLabel: string;
   receivedDate: string;
+  sampleReceivedDate: string;
+  confirmedCompletionDate: string;
+  completedDate: string;
   sampleName: string;
   companyName: string;
   empty: string;
-  statuses: Record<
-    "received" | "in_progress" | "completed" | "cancelled",
-    string
-  >;
+  progressTitle: string;
+  resultFilesTitle: string;
+  resultFilesEmpty: string;
+  downloadResult: string;
+  downloading: string;
+  downloadError: string;
+  statuses: Record<TestRequestStatusKey, string>;
 };
 
 const statusKo = {
@@ -606,12 +620,23 @@ const statusKo = {
   retry: "조회에 실패했습니다. 다시 시도해 주세요.",
   statusLabel: "진행 상태",
   receivedDate: "접수일자",
+  sampleReceivedDate: "시료 수령일",
+  confirmedCompletionDate: "확정 완료 예정일",
+  completedDate: "시험 완료일",
   sampleName: "시료명",
   companyName: "업체명",
   empty: "없음",
+  progressTitle: "시험 진행 단계",
+  resultFilesTitle: "시험 결과 파일",
+  resultFilesEmpty: "아직 등록된 시험 결과 파일이 없습니다.",
+  downloadResult: "다운로드",
+  downloading: "다운로드 중...",
+  downloadError: "파일을 다운로드하지 못했습니다. 다시 시도해 주세요.",
   statuses: {
     received: "접수",
-    in_progress: "진행 중",
+    sample_received: "시료 수령",
+    in_progress: "시험 중",
+    on_hold: "보류",
     completed: "완료",
     cancelled: "취소",
   },
@@ -633,12 +658,23 @@ const statusEn = {
   retry: "The lookup failed. Please try again.",
   statusLabel: "Status",
   receivedDate: "Reception date",
+  sampleReceivedDate: "Sample received date",
+  confirmedCompletionDate: "Confirmed completion date",
+  completedDate: "Completed date",
   sampleName: "Sample name",
   companyName: "Company name",
   empty: "None",
+  progressTitle: "Testing progress",
+  resultFilesTitle: "Test result files",
+  resultFilesEmpty: "No test result files have been uploaded yet.",
+  downloadResult: "Download",
+  downloading: "Downloading...",
+  downloadError: "Failed to download the file. Please try again.",
   statuses: {
     received: "Received",
+    sample_received: "Sample received",
     in_progress: "In progress",
+    on_hold: "On hold",
     completed: "Completed",
     cancelled: "Cancelled",
   },
